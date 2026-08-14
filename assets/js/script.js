@@ -18,12 +18,15 @@ document.addEventListener('DOMContentLoaded', function () {
     // ===================================
     const darkModeToggle = document.getElementById('darkModeToggle');
     const darkModeIcon = darkModeToggle ? darkModeToggle.querySelector('i') : null;
+    const darkModeLabel = document.getElementById('darkModeLabel');
     const body = document.body;
 
     const savedDarkMode = localStorage.getItem('darkMode');
     if (savedDarkMode === 'enabled' || savedDarkMode === null) {
         body.classList.add('dark-mode');
         if (darkModeIcon) updateDarkModeIcon(true);
+    } else {
+        updateDarkModeIcon(false);
     }
 
     if (darkModeToggle) {
@@ -36,7 +39,17 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function updateDarkModeIcon(isDarkMode) {
+        if (!darkModeIcon) return;
         darkModeIcon.className = isDarkMode ? 'fas fa-sun' : 'fas fa-moon';
+        // Label shows the mode you'll SWITCH TO, not the current mode
+        if (darkModeLabel) {
+            const isAr = document.documentElement.lang === 'ar';
+            if (isDarkMode) {
+                darkModeLabel.textContent = isAr ? 'فاتح' : 'Light';
+            } else {
+                darkModeLabel.textContent = isAr ? 'داكن' : 'Dark';
+            }
+        }
     }
 
     // ===================================
@@ -57,6 +70,23 @@ document.addEventListener('DOMContentLoaded', function () {
         switchToArabic(false);
     }
 
+    // ===================================
+    // First-visit toggle discoverability hint
+    // ===================================
+    if (!localStorage.getItem('uiHintsSeen')) {
+        [darkModeToggle, languageToggle].forEach(btn => {
+            if (btn) btn.classList.add('attention-pulse');
+        });
+        const clearHint = () => {
+            localStorage.setItem('uiHintsSeen', 'true');
+            [darkModeToggle, languageToggle].forEach(btn => {
+                if (btn) btn.classList.remove('attention-pulse');
+            });
+        };
+        if (darkModeToggle) darkModeToggle.addEventListener('click', clearHint, { once: true });
+        if (languageToggle) languageToggle.addEventListener('click', clearHint, { once: true });
+    }
+
     if (languageToggle) {
         languageToggle.addEventListener('click', function () {
             if (currentLang === 'en') {
@@ -72,7 +102,8 @@ document.addEventListener('DOMContentLoaded', function () {
         document.documentElement.setAttribute('dir', 'rtl');
         document.documentElement.setAttribute('lang', 'ar');
         body.classList.add('rtl');
-        if (langText) langText.textContent = 'EN';
+        if (langText) langText.textContent = 'English';
+        if (darkModeIcon) updateDarkModeIcon(body.classList.contains('dark-mode'));
         document.querySelectorAll('[data-ar]').forEach(element => {
             const arVal = element.getAttribute('data-ar');
             if (!arVal) return;
@@ -92,7 +123,8 @@ document.addEventListener('DOMContentLoaded', function () {
         document.documentElement.setAttribute('dir', 'ltr');
         document.documentElement.setAttribute('lang', 'en');
         body.classList.remove('rtl');
-        if (langText) langText.textContent = 'AR';
+        if (langText) langText.textContent = 'العربية';
+        if (darkModeIcon) updateDarkModeIcon(body.classList.contains('dark-mode'));
         document.querySelectorAll('[data-en]').forEach(element => {
             const enVal = element.getAttribute('data-en');
             if (!enVal) return;
@@ -600,7 +632,9 @@ document.addEventListener('DOMContentLoaded', function () {
         });
 
         let glowFrame;
+        let glowRunning = true;
         function animateGlow() {
+            if (!glowRunning) return;
             glowX += (mouseX - glowX) * 0.11;
             glowY += (mouseY - glowY) * 0.11;
             cursorGlow.style.left = glowX + 'px';
@@ -608,6 +642,12 @@ document.addEventListener('DOMContentLoaded', function () {
             glowFrame = requestAnimationFrame(animateGlow);
         }
         animateGlow();
+
+        document.addEventListener('visibilitychange', () => {
+            glowRunning = !document.hidden;
+            if (glowRunning) animateGlow();
+            else cancelAnimationFrame(glowFrame);
+        });
     }
 
     // ===================================

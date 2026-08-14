@@ -14,6 +14,15 @@
     <meta property="og:description"
         content="Experienced computer engineer tech-savvy, IT Support, and front-end developer.">
     <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/images/favicon-light.png">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Ahmed Rade - Computer Engineer Portfolio">
+    <meta name="twitter:description" content="IT Operation & NOC Analyst | Web Developer">
+
+    <meta name="theme-color" content="#8b7355">
+    <link rel="canonical" href="https://ahmed-rade.github.io">
 
     <title>Ahmed Rade - Computer Engineer Portfolio</title>
 
@@ -31,6 +40,7 @@
     <!-- Icons -->
     <link rel="icon" type="image/png" href="assets/images/favicon-light.png" media="(prefers-color-scheme: light)">
     <link rel="icon" type="image/png" href="assets/images/favicon-dark.png" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" href="assets/images/favicon-dark.png">
 
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
@@ -55,12 +65,13 @@
                 <!-- Dark Mode Toggle -->
                 <button class="toggle-btn" id="darkModeToggle" aria-label="Toggle dark mode" title="Toggle Dark Mode">
                     <i class="fas fa-moon"></i>
+                    <span class="toggle-label" id="darkModeLabel" data-en="Dark" data-ar="داكن">Dark</span>
                 </button>
 
                 <!-- Language Toggle -->
                 <button class="toggle-btn lang-toggle" id="languageToggle" aria-label="Toggle language"
                     title="Switch Language">
-                    <span class="lang-text">AR</span>
+                    <span class="lang-text">العربية</span>
                 </button>
             </div>
 
@@ -81,9 +92,10 @@
                     <span id="heroName" class="hero-name" data-en="Ahmed Rade" data-ar="أحمد راضي">Ahmed Rade</span>
                 </h1>
                 <p class="hero-subtitle" data-en="Computer Engineer" data-ar="مهندس حاسوب">Computer Engineer</p>
-                <p class="hero-tagline" data-en="Empowering businesses through IT support, programming and development"
-                    data-ar="تمكين الأعمال من خلال الدعم التقني، البرمجة و التطوير">Empowering businesses through IT
-                    support, programming and development</p>
+                <p class="hero-tagline" data-en="IT Operation & NOC Analyst empowering businesses through network monitoring, incident resolution, and web development"
+                    data-ar="محلل عمليات تقنية معلومات ومركز عمليات الشبكة، أُمكّن الأعمال من خلال مراقبة الشبكات وحل الحوادث والتطوير">IT
+                    Operation & NOC Analyst empowering businesses through network monitoring, incident
+                    resolution, and web development</p>
                 <div class="hero-cta">
                     <a href="#resume" class="btn btn-primary" aria-label="Download resume">
                         <i class="fas fa-download" aria-hidden="true"></i> <span data-en="Download Resume"
@@ -111,20 +123,20 @@
             <div class="about-content">
                 <div class="about-text">
                     <p class="about-intro"
-                        data-en="I'm a motivated and tech-savvy IT Operation Analyst with 3 years of hands-on experience supporting users and resolving IT-related issues in fast-paced environments. With a Bachelor's degree in Computer Engineering, I bring a strong foundation in IT fundamentals, programming, networking, and web technologies."
-                        data-ar="أنا محلل دعم فني لتقنية المعلومات يتمتع بالحافز والخبرة، مع سنتين من الخبرة العملية في دعم المستخدمين وحل المشكلات التقنية في بيئات عمل سريعة الوتيرة. أحمل درجة البكالوريوس في هندسة الحاسوب، مع أساس قوي في أساسيات تقنية المعلومات والبرمجة والشبكات وتقنيات الويب.">
-                        I'm a motivated and tech-savvy IT Operation Analyst with 3 years of hands-on experience
-                        supporting users and resolving IT-related issues in fast-paced environments. With a Bachelor's
-                        degree in Computer Engineering, I bring a strong foundation in IT fundamentals, programming,
-                        networking, and web technologies.
+                        data-en="I'm an IT Operation and NOC Analyst with 3+ years of experience monitoring enterprise network infrastructure, resolving incidents, and supporting end users in fast-paced, 24/7 operations. With a Bachelor's degree in Computer Engineering, I bring a strong foundation in networking, programming, and web technologies."
+                        data-ar="أنا محلل عمليات تقنية معلومات ومركز عمليات الشبكة (NOC) بخبرة تفوق 3 سنوات في مراقبة البنية التحتية للشبكات المؤسسية، وحل الحوادث، ودعم المستخدمين في بيئات عمل سريعة الوتيرة على مدار الساعة. أحمل درجة البكالوريوس في هندسة الحاسوب، مع أساس قوي في الشبكات والبرمجة وتقنيات الويب.">
+                        I'm an IT Operation and NOC Analyst with 3+ years of experience monitoring enterprise
+                        network infrastructure, resolving incidents, and supporting end users in fast-paced, 24/7
+                        operations. With a Bachelor's degree in Computer Engineering, I bring a strong foundation
+                        in networking, programming, and web technologies.
                     </p>
 
-                    <p data-en="I work confidently with Windows and Linux systems, focusing on troubleshooting, incident resolution, and maintaining reliable IT services. I thrive in collaborative environments, communicate clearly with users and teams, and value proper documentation and structured workflows."
-                        data-ar="أعمل بثقة على أنظمة Windows وLinux، مع التركيز على استكشاف الأخطاء وإصلاحها، وحل الحوادث، والحفاظ على استقرار خدمات تقنية المعلومات. أزدهر في البيئات التعاونية، وأجيد التواصل الواضح مع المستخدمين والفرق، وأؤمن بأهمية التوثيق الجيد وسير العمل المنظم.">
-                        I work confidently with Windows and Linux systems, focusing on troubleshooting, incident
-                        resolution, and maintaining reliable IT services. I thrive in collaborative environments,
-                        communicate clearly with users and teams, and value proper documentation and structured
-                        workflows.
+                    <p data-en="I monitor infrastructure in real time using OpManager and Site24x7, and manage incidents and service requests through BMC Remedy, consistently meeting SLA targets. I led a knowledge transfer initiative for MOHAP NOC monitoring, training team members on procedures and escalation workflows to ensure continuous 24/7 coverage."
+                        data-ar="أراقب البنية التحتية في الوقت الفعلي باستخدام OpManager وSite24x7، وأدير الحوادث وطلبات الخدمة عبر BMC Remedy مع الالتزام بمعايير SLA. قدت مبادرة نقل المعرفة لمراقبة NOC الخاصة بـ MOHAP، ودربت أعضاء الفريق على الإجراءات ومسارات التصعيد لضمان استمرارية التغطية على مدار الساعة.">
+                        I monitor infrastructure in real time using OpManager and Site24x7, and manage incidents
+                        and service requests through BMC Remedy, consistently meeting SLA targets. I led a
+                        knowledge transfer initiative for MOHAP NOC monitoring, training team members on
+                        procedures and escalation workflows to ensure continuous 24/7 coverage.
                     </p>
 
                     <p data-en="I’m a fast learner with a strong commitment to continuous improvement, currently expanding my skills in CCNA, CompTIA, ITIL, and Microsoft 365 Administration. My approach combines practical problem-solving with reliability, allowing me to work independently, stay effective under pressure, and deliver dependable IT support."
@@ -247,26 +259,30 @@
                     <div class="timeline-marker"></div>
                     <div class="timeline-content glass-card">
                         <div class="timeline-header">
-                            <h3 data-en="IT Operation Analyst" data-ar="محلل دعم فني لتقنية المعلومات">IT Service
-                                Desk Analyst</h3>
+                            <h3 data-en="IT Operation & NOC Analyst" data-ar="محلل عمليات تقنية معلومات ومركز عمليات الشبكة">IT
+                                Operation & NOC Analyst</h3>
                             <span class="timeline-date" data-en="September 2023 – Present"
                                 data-ar="سبتمبر 2023 – حتى الآن">September 2023 – Present</span>
                         </div>
                         <p class="timeline-company" data-en="CNS, Dubai, UAE" data-ar="شركة CNS، دبي، الإمارات">CNS,
                             Dubai, UAE</p>
                         <ul class="timeline-description">
-                            <li data-en="Troubleshoot and resolve software and network-related issues for end users"
-                                data-ar="تشخيص وحل مشكلات البرمجيات والشبكات للمستخدمين">Troubleshoot and resolve
-                                software and network-related issues for end users</li>
-                            <li data-en="Provide technical support through multiple channels while ensuring minimal downtime"
-                                data-ar="تقديم الدعم الفني عبر قنوات متعددة مع ضمان تقليل فترات التوقف">Provide
-                                technical support through multiple channels while ensuring minimal downtime</li>
-                            <li data-en="Manage user accounts, permissions, and IT requests using ticketing systems"
-                                data-ar="إدارة حسابات المستخدمين والصلاحيات وطلبات تقنية المعلومات باستخدام أنظمة التذاكر">
-                                Manage user accounts, permissions, and IT requests using ticketing systems</li>
-                            <li data-en="Collaborate with teams to improve system efficiency and user experience"
-                                data-ar="التعاون مع الفرق لتحسين كفاءة الأنظمة وتجربة المستخدم">Collaborate with teams
-                                to improve system efficiency and user experience</li>
+                            <li data-en="Monitor enterprise network infrastructure in real time using OpManager and Site24x7, identifying and escalating outages before they impact end users"
+                                data-ar="مراقبة البنية التحتية للشبكات المؤسسية في الوقت الفعلي باستخدام OpManager وSite24x7، وتحديد الأعطال وتصعيدها قبل أن تؤثر على المستخدمين">
+                                Monitor enterprise network infrastructure in real time using OpManager and Site24x7,
+                                identifying and escalating outages before they impact end users</li>
+                            <li data-en="Log, track, and resolve incidents and service requests through BMC Remedy, maintaining accurate documentation and meeting SLA targets"
+                                data-ar="تسجيل وتتبع وحل الحوادث وطلبات الخدمة عبر BMC Remedy، مع الحفاظ على توثيق دقيق والالتزام بمعايير SLA">
+                                Log, track, and resolve incidents and service requests through BMC Remedy,
+                                maintaining accurate documentation and meeting SLA targets</li>
+                            <li data-en="Led a knowledge transfer initiative for MOHAP NOC monitoring, training team members on procedures and escalation workflows to ensure 24/7 coverage"
+                                data-ar="قيادة مبادرة نقل المعرفة لمراقبة NOC الخاصة بـ MOHAP، وتدريب أعضاء الفريق على الإجراءات ومسارات التصعيد لضمان التغطية على مدار الساعة">
+                                Led a knowledge transfer initiative for MOHAP NOC monitoring, training team members
+                                on procedures and escalation workflows to ensure 24/7 coverage</li>
+                            <li data-en="Manage user accounts, access permissions, and IT service requests across enterprise systems while collaborating with cross-functional teams"
+                                data-ar="إدارة حسابات المستخدمين وصلاحيات الوصول وطلبات الخدمة عبر الأنظمة المؤسسية بالتعاون مع فرق متعددة التخصصات">
+                                Manage user accounts, access permissions, and IT service requests across enterprise
+                                systems while collaborating with cross-functional teams</li>
                         </ul>
                     </div>
                 </div>

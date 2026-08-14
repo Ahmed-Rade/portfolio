@@ -424,15 +424,16 @@ body.dark-mode .toggle-switches {
 }
 
 .toggle-btn {
-    width: 36px;
     height: 36px;
-    border-radius: 50%;
+    padding: 0 12px;
+    border-radius: var(--radius-pill);
     border: 1px solid transparent;
     background: transparent;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 6px;
     transition: all var(--transition-fast);
     font-size: 0.875rem;
     color: var(--color-text-secondary);
@@ -447,6 +448,28 @@ body.dark-mode .toggle-switches {
 }
 
 .toggle-btn:active { transform: scale(0.92); }
+
+.toggle-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    font-family: var(--font-body);
+    white-space: nowrap;
+}
+
+/* First-visit attention pulse, removed after first interaction */
+.toggle-btn.attention-pulse {
+    animation: togglePulse 1.8s ease-in-out 3;
+}
+
+@keyframes togglePulse {
+    0%, 100% { box-shadow: 0 0 0 0 var(--color-accent-glow); }
+    50% { box-shadow: 0 0 0 6px var(--color-accent-glow); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .toggle-btn.attention-pulse { animation: none; }
+}
 
 .lang-toggle .lang-text {
     font-weight: 700;
@@ -546,7 +569,8 @@ body.dark-mode .toggle-switches {
     .nav-toggle[aria-expanded="true"] span:last-child { transform: rotate(-45deg); }
 
     .toggle-switches { padding: 3px 5px; }
-    .toggle-btn { width: 32px; height: 32px; font-size: 0.82rem; }
+    .toggle-btn { width: 32px; height: 32px; padding: 0; font-size: 0.82rem; }
+    .toggle-label { display: none; }
 }
 
 @media (max-width: 400px) {

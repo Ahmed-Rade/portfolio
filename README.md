@@ -7,7 +7,7 @@ Hi, I'm **Ahmed** — a **Computer Engineer** specializing in **IT operations, N
 ## 🎯 About Me
 
 - **Bachelor of Computer Engineering** — Ajman University (2019–2023)
-- **IT Service Desk & NOC Analyst** at CNS Dubai (Sep 2023 – Present)
+- **IT Operation Analyst & NOC Analyst** at CNS Dubai (Sep 2023 – Present)
 - Daily Linux user with a homelab mindset — always building, scripting, automating
 - Passionate about IT infrastructure, open-source tools, and practical problem-solving
 
@@ -17,11 +17,11 @@ Hi, I'm **Ahmed** — a **Computer Engineer** specializing in **IT operations, N
 
 | Role | Company | Period |
 |------|---------|--------|
-| IT Service Desk Analyst / NOC | CNS, Dubai, UAE | Sep 2023 – Present |
+| IT Operation Analyst & NOC Analyst | CNS, Dubai, UAE | Sep 2023 – Present |
 | Helpdesk Intern | Casper Computer, Ajman | Mar 2023 – Sep 2023 |
 | Web Development Intern | Analytica FZE, Dubai | Sep 2022 – Mar 2023 |
 
-### CNS Dubai — IT Service Desk & NOC Analyst
+### CNS Dubai — IT Operation Analyst & NOC Analyst
 - Monitor network infrastructure using **OpManager** and **Site24x7**
 - Handle incident management and resolution via **BMC Remedy** ticketing
 - Manage user accounts, permissions, and escalations across enterprise clients
@@ -85,6 +85,7 @@ Hi, I'm **Ahmed** — a **Computer Engineer** specializing in **IT operations, N
 - 💼 LinkedIn: [ahmed-rade](https://www.linkedin.com/in/ahmed-rade-aab7a3298/)
 - 🐙 GitHub: [Ahmed-Rade](https://github.com/Ahmed-Rade)
 - 📧 Email: ahmadrade2023@gmail.com
+- 📄 Resume: [PDF](assets/docs/Ahmed_Rade_Resume.pdf) · [DOCX](assets/docs/Ahmed_Rade_Resume.docx)
 
 ---
 

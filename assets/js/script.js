@@ -290,6 +290,13 @@ document.addEventListener('DOMContentLoaded', function () {
         observer.observe(card);
     });
 
+    // Project & education cards
+    document.querySelectorAll('.project-card, .edu-card').forEach((card, index) => {
+        card.classList.add('reveal-init');
+        card.style.transitionDelay = `${(index % 4) * 0.08}s`;
+        observer.observe(card);
+    });
+
     // Highlight items
     document.querySelectorAll('.highlight-item').forEach((item, index) => {
         item.classList.add('reveal-init');
@@ -568,7 +575,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (aboutIntro && !document.querySelector('.stat-counter')) {
         const statHtml = `
             <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin:0.85rem 0;max-width:100%;overflow:hidden;">
-                <span class="stat-counter"><span class="count-num" data-target="3">0</span><span class="stat-label" data-en="+ yrs experience" data-ar="+ سنوات خبرة">+ yrs experience</span></span>
+                <span class="stat-counter"><span class="count-num" data-target="4">0</span><span class="stat-label" data-en="+ yrs experience" data-ar="+ سنوات خبرة">+ yrs experience</span></span>
                 <span class="stat-counter"><span class="count-num" data-target="50">0</span><span class="stat-label" data-en="+ incidents/week" data-ar="+ حادثة أسبوعياً">+ incidents/week</span></span>
                 <span class="stat-counter"><span class="count-num" data-target="2">0</span><span class="stat-label" data-en=" internships" data-ar=" تدريب"> internships</span></span>
             </div>`;

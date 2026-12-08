@@ -1886,3 +1886,67 @@ body.dark-mode .cursor-glow {
         transform: scale(0.96);
     }
 }
+
+
+/* ===================================
+   Polish additions: skip link, projects, education
+   =================================== */
+.skip-link {
+    position: absolute;
+    top: -60px;
+    left: 1rem;
+    z-index: 10000;
+    padding: 0.6rem 1.1rem;
+    background: var(--color-accent-dark);
+    color: #fff;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    transition: top var(--transition-fast);
+}
+.skip-link:focus { top: 1rem; }
+body.rtl .skip-link { left: auto; right: 1rem; }
+
+.projects-grid,
+.edu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr));
+    gap: 1.5rem;
+}
+.project-card,
+.edu-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+.project-card h3,
+.edu-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    line-height: 1.25;
+    color: var(--color-text-primary);
+}
+.project-card p,
+.edu-card p {
+    color: var(--color-text-secondary);
+    line-height: 1.65;
+}
+.project-card .project-tags { margin-top: auto; padding-top: 0.5rem; }
+.edu-card .project-tags { margin-top: 0.25rem; }
+.edu-meta {
+    color: var(--color-accent) !important;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+.project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-accent);
+    font-weight: 500;
+    font-size: 0.95rem;
+    text-decoration: none;
+}
+.project-link:hover { color: var(--color-accent-dark); text-decoration: underline; }
+.projects-more { margin-top: 2.5rem; text-align: center; }
+body.rtl .project-card h3,
+body.rtl .edu-card h3 { font-family: var(--font-arabic); }

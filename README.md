@@ -39,7 +39,7 @@ Hi, I'm **Ahmed** — a **Computer Engineer** specializing in **IT operations, N
 
 ### Networking
 - TCP/IP, DNS, DHCP
-- Networking Fundamentals (CCNA in progress)
+- Networking Fundamentals
 - Cisco Packet Tracer
 
 ### Operating Systems
@@ -59,20 +59,8 @@ Hi, I'm **Ahmed** — a **Computer Engineer** specializing in **IT operations, N
 
 ---
 
-## 📂 Projects
-
-- **Portfolio Website** — Bilingual (AR/EN), dark mode, animated UI — vanilla HTML/CSS/JS
-- **NOC Command Center Dashboard** — Browser-based, Pomodoro timer, hacker aesthetic
-- **GTA San Andreas Cheat Reference** — Static page deployed on GitHub Pages
-- **Arabic Dental Clinic Site** — RTL-first, animated, responsive, dark/light theme
-- **Python Media Downloader** — yt-dlp + gallery-dl, parallel threading, batch mode
-- **Shift Scheduler & Comp-Off Tracker** — Flask + SQLite web app for NOC team
-
----
-
 ## 🚀 Goals
 
-- Earn **CCNA**, **CompTIA A+/Network+**, and **ITIL** certifications
 - Deepen NOC automation and monitoring scripting
 - Build practical, well-documented open-source tools
 - Grow toward **Systems Engineer** and **DevOps** roles

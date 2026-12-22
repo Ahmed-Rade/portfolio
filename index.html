@@ -94,7 +94,8 @@
                 <!-- Dark Mode Toggle -->
                 <button class="toggle-btn" id="darkModeToggle" aria-label="Toggle dark mode" title="Toggle Dark Mode">
                     <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-                    <span class="toggle-label" id="darkModeLabel" data-en="Dark" data-ar="داكن">Dark</span>
+                    <!-- Label owned by JS (shows switch-to mode: Light/Dark, فاتح/داكن); no data-en/data-ar -->
+                    <span class="toggle-label" id="darkModeLabel">Light</span>
                 </button>
 
                 <!-- Language Toggle -->
@@ -434,11 +435,12 @@
                 <article class="project-card glass-card">
                     <div class="project-thumb"><img src="assets/images/project-command-center.webp" width="960" height="540" loading="lazy" decoding="async" alt="Command Center dashboard" data-alt-en="Command Center dashboard" data-alt-ar="لوحة مركز التحكم"></div>
                     <h3 data-en="Command Center" data-ar="مركز التحكم">Command Center</h3>
-                    <p data-en="A personal productivity dashboard that runs entirely in the browser — live status (weather, battery, network), Pomodoro focus timer, stopwatch, to-do, notes, calculator, habits and a daily quote. Installable PWA, vanilla JavaScript, zero dependencies."
-                        data-ar="لوحة إنتاجية شخصية تعمل بالكامل داخل المتصفح — حالة مباشرة (الطقس والبطارية والشبكة)، مؤقّت بومودورو للتركيز، ساعة إيقاف، مهام، ملاحظات، آلة حاسبة، عادات واقتباس يومي. تطبيق ويب تقدّمي قابل للتثبيت، بجافاسكريبت خالصة وبدون أي مكتبات خارجية.">A personal productivity dashboard that runs entirely in the browser — live status (weather, battery, network), Pomodoro focus timer, stopwatch, to-do, notes, calculator, habits and a daily quote. Installable PWA, vanilla JavaScript, zero dependencies.</p>
+                    <p data-en="A bilingual English/Arabic browser start-page dashboard with full RTL — greeting, clock and weather, web and voice search, editable quick-access shortcuts, and prayer times with Hijri date and next-prayer countdown, plus to-do and notes. Optional widgets (Pomodoro, timer, calculator, habits, quote and more), ~26 themes, local-only data with export/import. Installable PWA, vanilla JavaScript, zero dependencies."
+                        data-ar="لوحة بداية للمتصفح ثنائية اللغة (العربية والإنجليزية) مع دعم كامل للاتجاه من اليمين لليسار — تحية وساعة وطقس، وبحث عبر الويب والصوت، واختصارات وصول سريع قابلة للتعديل، ومواقيت صلاة مع التاريخ الهجري وعدّ تنازلي للصلاة التالية، إضافة إلى المهام والملاحظات. عناصر اختيارية (بومودورو ومؤقّت وآلة حاسبة وعادات واقتباس وغيرها)، ونحو 26 سمة، وبيانات محلية فقط مع تصدير واستيراد. تطبيق ويب تقدّمي قابل للتثبيت، بجافاسكريبت خالصة وبدون مكتبات خارجية.">A bilingual English/Arabic browser start-page dashboard with full RTL — greeting, clock and weather, web and voice search, editable quick-access shortcuts, and prayer times with Hijri date and next-prayer countdown, plus to-do and notes. Optional widgets (Pomodoro, timer, calculator, habits, quote and more), ~26 themes, local-only data with export/import. Installable PWA, vanilla JavaScript, zero dependencies.</p>
                     <div class="skill-tags project-tags">
                         <span class="skill-tag static">JavaScript</span>
                         <span class="skill-tag static">PWA</span>
+                        <span class="skill-tag static">RTL / i18n</span>
                         <span class="skill-tag static" data-en="Zero dependencies" data-ar="بدون مكتبات خارجية">Zero dependencies</span>
                     </div>
                     <p>

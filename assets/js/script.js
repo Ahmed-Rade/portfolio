@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const savedDarkMode = localStorage.getItem('darkMode');
     if (savedDarkMode === 'enabled' || savedDarkMode === null) {
         body.classList.add('dark-mode');
-        if (darkModeIcon) updateDarkModeIcon(true);
+        updateDarkModeIcon(true);
     } else {
         updateDarkModeIcon(false);
     }
@@ -42,7 +42,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
             body.classList.toggle('dark-mode');
             const isDarkMode = body.classList.contains('dark-mode');
-            if (darkModeIcon) updateDarkModeIcon(isDarkMode);
+            updateDarkModeIcon(isDarkMode);
             localStorage.setItem('darkMode', isDarkMode ? 'enabled' : 'disabled');
         });
     }
@@ -111,7 +111,7 @@ document.addEventListener('DOMContentLoaded', function () {
         document.documentElement.setAttribute('lang', 'ar');
         body.classList.add('rtl');
         if (langText) langText.textContent = 'English';
-        if (darkModeIcon) updateDarkModeIcon(body.classList.contains('dark-mode'));
+        updateDarkModeIcon(body.classList.contains('dark-mode'));
         document.querySelectorAll('[data-ar]').forEach(element => {
             const arVal = element.getAttribute('data-ar');
             if (!arVal) return;
@@ -133,7 +133,7 @@ document.addEventListener('DOMContentLoaded', function () {
         document.documentElement.setAttribute('lang', 'en');
         body.classList.remove('rtl');
         if (langText) langText.textContent = 'العربية';
-        if (darkModeIcon) updateDarkModeIcon(body.classList.contains('dark-mode'));
+        updateDarkModeIcon(body.classList.contains('dark-mode'));
         document.querySelectorAll('[data-en]').forEach(element => {
             const enVal = element.getAttribute('data-en');
             if (!enVal) return;

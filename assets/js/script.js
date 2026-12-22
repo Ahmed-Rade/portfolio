@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // Dark Mode Toggle
     // ===================================
     const darkModeToggle = document.getElementById('darkModeToggle');
-    const darkModeIcon = darkModeToggle ? darkModeToggle.querySelector('i') : null;
+    const darkModeIcon = darkModeToggle ? darkModeToggle.querySelector('.icon') : null;
     const darkModeLabel = document.getElementById('darkModeLabel');
     const body = document.body;
 
@@ -31,6 +31,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (darkModeToggle) {
         darkModeToggle.addEventListener('click', function () {
+            if (!prefersReducedMotion) {
+                body.classList.add('theme-switching');
+                setTimeout(() => body.classList.remove('theme-switching'), 450);
+            }
             body.classList.toggle('dark-mode');
             const isDarkMode = body.classList.contains('dark-mode');
             if (darkModeIcon) updateDarkModeIcon(isDarkMode);
@@ -38,9 +42,13 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    const ICON_PATHS = {
+        moon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
+        sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>'
+    };
+
     function updateDarkModeIcon(isDarkMode) {
-        if (!darkModeIcon) return;
-        darkModeIcon.className = isDarkMode ? 'fas fa-sun' : 'fas fa-moon';
+        if (darkModeIcon) darkModeIcon.innerHTML = isDarkMode ? ICON_PATHS.sun : ICON_PATHS.moon;
         // Label shows the mode you'll SWITCH TO, not the current mode
         if (darkModeLabel) {
             const isAr = document.documentElement.lang === 'ar';
@@ -114,6 +122,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 element.textContent = arVal;
             }
         });
+        document.querySelectorAll('img[data-alt-ar]').forEach(img => { img.alt = img.getAttribute('data-alt-ar'); });
         localStorage.setItem('language', 'ar');
         if (restartTypewriter) restartTypewriterEffect();
     }
@@ -135,6 +144,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 element.textContent = enVal;
             }
         });
+        document.querySelectorAll('img[data-alt-en]').forEach(img => { img.alt = img.getAttribute('data-alt-en'); });
         localStorage.setItem('language', 'en');
         if (restartTypewriter) restartTypewriterEffect();
     }
@@ -186,7 +196,7 @@ document.addEventListener('DOMContentLoaded', function () {
             if (targetElement) {
                 const navHeight = document.querySelector('.nav').offsetHeight;
                 const targetPosition = targetElement.offsetTop - navHeight - 16;
-                window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+                window.scrollTo({ top: targetPosition, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
             }
         });
     });
@@ -268,7 +278,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     // Skill tags — staggered pop-in
-    document.querySelectorAll('.skill-tag').forEach((tag, index) => {
+    document.querySelectorAll('.skill-tag:not(.static)').forEach((tag, index) => {
         tag.style.opacity = '0';
         tag.style.transform = 'translateY(18px) scale(0.9)';
         tag.style.transition = `opacity 0.4s ease ${index * 0.04}s, transform 0.4s ease ${index * 0.04}s`;
@@ -344,22 +354,29 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     if (heroSubtitle) {
-        setTimeout(() => {
-            heroSubtitle.textContent = '';
-            typeIndex = 0;
-            isDeleting = false;
-            typeWrite();
-        }, 1200);
+        if (prefersReducedMotion) {
+            heroSubtitle.textContent = typeTexts[currentLang] || typeTexts.en;
+        } else {
+            setTimeout(() => {
+                heroSubtitle.textContent = '';
+                typeIndex = 0;
+                isDeleting = false;
+                typeWrite();
+            }, 1200);
+        }
     }
 
     function restartTypewriterEffect() {
         clearTimeout(typeTimeout);
         typeIndex = 0;
         isDeleting = false;
-        if (heroSubtitle) {
-            heroSubtitle.textContent = '';
-            setTimeout(typeWrite, 250);
+        if (!heroSubtitle) return;
+        if (prefersReducedMotion) {
+            heroSubtitle.textContent = typeTexts[currentLang] || typeTexts.en;
+            return;
         }
+        heroSubtitle.textContent = '';
+        setTimeout(typeWrite, 250);
     }
 
     // ===================================
@@ -465,7 +482,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // Back to Top Button
     // ===================================
     const backToTop = document.createElement('button');
-    backToTop.innerHTML = '<i class="fas fa-arrow-up"></i>';
+    backToTop.innerHTML = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>';
     backToTop.setAttribute('aria-label', 'Back to top');
     backToTop.className = 'back-to-top';
     document.body.appendChild(backToTop);
@@ -475,7 +492,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }, { passive: true });
 
     backToTop.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
     });
 
     // ===================================
@@ -554,7 +571,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // Glass Card 3D Tilt (desktop only)
     // PERF FIX: Skip on touch/mobile
     // ===================================
-    if (!isTouchDevice && !isMobileViewport()) {
+    if (!isTouchDevice && !isMobileViewport() && !prefersReducedMotion) {
         document.querySelectorAll('.glass-card, .highlight-item').forEach(card => {
             card.addEventListener('mousemove', e => {
                 const rect = card.getBoundingClientRect();
@@ -593,6 +610,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (entry.isIntersecting) {
                     document.querySelectorAll('.count-num').forEach(el => {
                         const target = parseInt(el.dataset.target);
+                        if (prefersReducedMotion) { el.textContent = target; return; }
                         let current = 0;
                         const step = Math.ceil(target / 28);
                         const timer = setInterval(() => {
@@ -614,7 +632,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // Cursor Glow (desktop only)
     // PERF FIX: Not created on touch/mobile
     // ===================================
-    if (!isTouchDevice) {
+    if (!isTouchDevice && !prefersReducedMotion) {
         const cursorGlow = document.createElement('div');
         cursorGlow.className = 'cursor-glow';
         cursorGlow.setAttribute('aria-hidden', 'true');
@@ -660,7 +678,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // ===================================
     // Magnetic Buttons (desktop only)
     // ===================================
-    if (!isTouchDevice) {
+    if (!isTouchDevice && !prefersReducedMotion) {
         document.querySelectorAll('.btn').forEach(btn => {
             btn.addEventListener('mousemove', e => {
                 const rect = btn.getBoundingClientRect();
@@ -683,6 +701,21 @@ document.addEventListener('DOMContentLoaded', function () {
             window._portfolioMouse.x = e.clientX;
             window._portfolioMouse.y = e.clientY;
         });
+    }
+
+    // ===================================
+    // Scroll indicator: fade out permanently after first scroll (P6)
+    // ===================================
+    const scrollIndicator = document.querySelector('.scroll-indicator');
+    if (scrollIndicator) {
+        const hideIndicator = () => {
+            if (window.scrollY > 80) {
+                scrollIndicator.classList.add('scrolled-away');
+                window.removeEventListener('scroll', hideIndicator);
+            }
+        };
+        window.addEventListener('scroll', hideIndicator, { passive: true });
+        hideIndicator();
     }
 
     // ===================================

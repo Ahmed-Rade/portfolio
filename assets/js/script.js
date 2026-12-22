@@ -576,7 +576,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const statHtml = `
             <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin:0.85rem 0;max-width:100%;overflow:hidden;">
                 <span class="stat-counter"><span class="count-num" data-target="4">0</span><span class="stat-label" data-en="+ yrs experience" data-ar="+ سنوات خبرة">+ yrs experience</span></span>
-                <span class="stat-counter"><span class="count-num" data-target="50">0</span><span class="stat-label" data-en="+ incidents/week" data-ar="+ حادثة أسبوعياً">+ incidents/week</span></span>
+                <span class="stat-counter"><span class="count-num" data-target="50">0</span><span class="stat-label" data-en="+ incidents + requests/week" data-ar="+ حادثة وطلب خدمة أسبوعياً">+ incidents + requests/week</span></span>
                 <span class="stat-counter"><span class="count-num" data-target="2">0</span><span class="stat-label" data-en=" internships" data-ar=" تدريب"> internships</span></span>
             </div>`;
         aboutIntro.insertAdjacentHTML('afterend', statHtml);

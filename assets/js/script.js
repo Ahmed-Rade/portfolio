@@ -21,6 +21,11 @@ document.addEventListener('DOMContentLoaded', function () {
     const darkModeLabel = document.getElementById('darkModeLabel');
     const body = document.body;
 
+    const ICON_PATHS = {
+        moon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
+        sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>'
+    };
+
     const savedDarkMode = localStorage.getItem('darkMode');
     if (savedDarkMode === 'enabled' || savedDarkMode === null) {
         body.classList.add('dark-mode');
@@ -41,11 +46,6 @@ document.addEventListener('DOMContentLoaded', function () {
             localStorage.setItem('darkMode', isDarkMode ? 'enabled' : 'disabled');
         });
     }
-
-    const ICON_PATHS = {
-        moon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
-        sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>'
-    };
 
     function updateDarkModeIcon(isDarkMode) {
         if (darkModeIcon) darkModeIcon.innerHTML = isDarkMode ? ICON_PATHS.sun : ICON_PATHS.moon;

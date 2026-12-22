@@ -463,15 +463,24 @@ body.dark-mode .toggle-switches {
     color: var(--color-text-secondary);
 }
 
-.toggle-btn:hover {
-    border-color: var(--color-accent);
-    background: var(--btn-bg);
-    color: var(--btn-text);
-    transform: scale(1.08);
-    box-shadow: 0 3px 10px var(--color-accent-glow);
+@media (hover: hover) {
+    .toggle-btn:hover {
+        border-color: var(--color-accent);
+        background: var(--btn-bg);
+        color: var(--btn-text);
+        transform: scale(1.08);
+        box-shadow: 0 3px 10px var(--color-accent-glow);
+    }
 }
 
-.toggle-btn:active { transform: scale(0.92); }
+.toggle-btn:active { transform: scale(0.97); }
+
+.toggle-btn:focus-visible,
+.nav-toggle:focus-visible,
+.nav-menu li a:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
 
 .toggle-label {
     font-size: 0.72rem;
@@ -546,42 +555,51 @@ body.dark-mode .toggle-switches {
     .nav-container { padding: 0 1.25rem; }
     .nav-toggle { display: flex; }
 
+    /* Header controls stay above the full-screen menu overlay, never clipped */
+    .nav-container { position: relative; z-index: 1002; }
+    .logo, .toggle-switches, .nav-toggle { position: relative; z-index: 1003; }
+
     .nav-menu {
         position: fixed;
         margin: 0;
-        top: 0;
-        right: -100%;
-        width: 72%;
-        max-width: 340px;
+        inset: 0;
+        width: 100%;
+        max-width: none;
         height: 100vh;
         height: 100dvh;
-        /* Glass panel without backdrop-filter (mobile GPU): high-alpha tint + rim */
-        background: linear-gradient(160deg, var(--nav-panel-bg), var(--color-bg-secondary));
-        box-shadow: -8px 0 40px rgba(0,0,0,0.18), var(--glass-rim);
+        padding: 96px 1.5rem 2rem;
+        /* Full-screen integrated overlay: opaque glass tint, no page bleed.
+           No backdrop-filter (mobile GPU); near-solid gradient both themes. */
+        background: linear-gradient(160deg, var(--nav-panel-bg) 0%, var(--color-bg-secondary) 100%);
+        box-shadow: var(--glass-rim);
         flex-direction: column;
         justify-content: center;
         align-items: center;
         gap: 0.35rem;
-        transition: right 0.38s cubic-bezier(0.77, 0, 0.175, 1);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-8px);
+        transition: opacity 0.32s ease, transform 0.32s ease, visibility 0s linear 0.32s;
         z-index: 1001;
-        border-left: 1px solid var(--color-glass-border);
+        border: none;
     }
 
     body.rtl .nav-menu {
         right: auto;
-        left: -100%;
-        border-left: none;
-        border-right: 1px solid var(--color-glass-border);
-        box-shadow: 8px 0 40px rgba(0,0,0,0.18);
-        transition: left 0.38s cubic-bezier(0.77, 0, 0.175, 1);
+        left: auto;
+        border: none;
+        box-shadow: var(--glass-rim);
+        transition: opacity 0.32s ease, transform 0.32s ease, visibility 0s linear 0.32s;
     }
 
-    body.rtl .nav-menu.active {
-        left: 0;
-        right: auto;
+    .nav-menu.active {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+        transition: opacity 0.32s ease, transform 0.32s ease;
     }
-
-    .nav-menu.active { right: 0; }
 
     .nav-menu li a {
         font-size: 1.3rem;
@@ -594,6 +612,7 @@ body.dark-mode .toggle-switches {
 
     /* Staggered link fade-in */
     .nav-menu li {
+        width: min(320px, 82vw);
         opacity: 0;
         transform: translateY(10px);
         transition: opacity 0.35s ease, transform 0.35s ease;
@@ -610,16 +629,29 @@ body.dark-mode .toggle-switches {
     .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; width: 0; }
     .nav-toggle[aria-expanded="true"] span:last-child { transform: rotate(-45deg); }
 
-    .toggle-switches { padding: 3px 5px; }
-    .toggle-btn { width: 32px; height: 32px; padding: 0; font-size: 0.82rem; }
+    /* Segmented pill: each segment sizes to its content (icon / "English" /
+       "العربية") — fixed square widths painted a gold circle behind the text */
+    .toggle-switches { padding: 3px; gap: 2px; }
+    .toggle-btn {
+        width: auto;
+        min-width: 44px;
+        height: 40px;
+        padding: 0 12px;
+        font-size: 0.82rem;
+        white-space: nowrap;
+    }
     .toggle-label { display: none; }
 }
 
 @media (max-width: 400px) {
     .logo { font-size: 1.5rem; }
-    .toggle-switches { gap: 0.2rem; }
-    .toggle-btn { width: 30px; height: 30px; }
+    .toggle-switches { gap: 2px; }
+    .toggle-btn { height: 38px; padding: 0 10px; }
     .nav-container { padding: 0 1rem; }
+}
+
+@media (max-width: 991px) and (prefers-reduced-motion: reduce) {
+    .nav-menu, .nav-menu li { transition: none; }
 }
 
 /* ===================================

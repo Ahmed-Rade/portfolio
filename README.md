@@ -1,4 +1,10 @@
-# 👋 Ahmed Rade — Portfolio
+<p align="center"><img src="assets/images/og-image.png" width="720" alt="Ahmed Rade portfolio"></p>
+
+<h1 align="center">Ahmed Rade — Portfolio</h1>
+
+<p align="center"><b>IT Operations & NOC Analyst · Ajman, UAE · English / العربية</b></p>
+
+<p align="center"><img alt="HTML" src="https://img.shields.io/badge/HTML-E34F26?logo=html5&logoColor=white"> <img alt="CSS" src="https://img.shields.io/badge/CSS-1572B6?logo=css3&logoColor=white"> <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black"> <img alt="GitHub Pages" src="https://img.shields.io/badge/GitHub%20Pages-live-222?logo=github"></p>
 
 Hi, I'm **Ahmed** — an **IT Operations Analyst | NOC Analyst** and Computer Engineer with hands-on experience in enterprise network monitoring, L1 service desk support, and incident management in 24/7 environments.
 

@@ -85,12 +85,12 @@ Hi, I'm **Ahmed** — an **IT Operations Analyst | NOC Analyst** and Computer En
 
 ---
 
-## 📫 Contact
+## 📫 Contact / Support
 
 - 🌐 Portfolio: [ahmed-rade.github.io/portfolio](https://ahmed-rade.github.io/portfolio/)
 - 💼 LinkedIn: [ahmed-rade](https://www.linkedin.com/in/ahmed-rade-aab7a3298/)
 - 🐙 GitHub: [Ahmed-Rade](https://github.com/Ahmed-Rade)
-- 📧 Email: ahmadrade2023@gmail.com
+- 📧 Email: ahmedrade.dev@gmail.com
 - 📄 Resume: [PDF](assets/docs/Ahmed_Rade_Resume.pdf) · [DOCX](assets/docs/Ahmed_Rade_Resume.docx)
 
 ---

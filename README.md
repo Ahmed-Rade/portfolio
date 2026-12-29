@@ -66,7 +66,15 @@ Hi, I'm **Ahmed** — an **IT Operations Analyst | NOC Analyst** and Computer En
 
 ---
 
-## 🎓 Training & Professional Development
+## 🚀 Projects
+
+- **[Wallora](https://github.com/Ahmed-Rade/wallora)** — wallpaper generator, 35 engines, 131 photos, EN/AR, web + Android. Pre-release 0.9.0.
+- **[Orbit](https://github.com/Ahmed-Rade/orbit)** — all-in-one Android app: Today, Clock, Notes, Calendar, Tasks, Weather, Currency. EN/AR. Pre-release 0.9.0.
+- **[Command Center](https://github.com/Ahmed-Rade/command-center)** — personal browser start page, EN/AR, 28 themes.
+
+---
+
+## 🎓 Professional Training
 
 - ITIL 4 Foundation training — ITIL incident, request, and escalation processes applied daily
 - CCNA training — The Knowledge Academy (2024)

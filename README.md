@@ -1,6 +1,6 @@
-<p align="center"><img src="assets/images/og-image.png" width="720" alt="Ahmed Rade portfolio"></p>
+<p align="center"><img src="assets/images/og-image.png" width="720" alt="Ahmed Radi portfolio"></p>
 
-<h1 align="center">Ahmed Rade — Portfolio</h1>
+<h1 align="center">Ahmed Radi — Portfolio</h1>
 
 <p align="center"><b>IT Operations & NOC Analyst · Ajman, UAE · English / العربية</b></p>
 
@@ -99,7 +99,7 @@ Hi, I'm **Ahmed** — an **IT Operations Analyst | NOC Analyst** and Computer En
 - 💼 LinkedIn: [ahmed-rade](https://www.linkedin.com/in/ahmed-rade-aab7a3298/)
 - 🐙 GitHub: [Ahmed-Rade](https://github.com/Ahmed-Rade)
 - 📧 Email: ahmedrade.dev@gmail.com
-- 📄 Resume: [PDF](assets/docs/Ahmed_Rade_Resume.pdf) · [DOCX](assets/docs/Ahmed_Rade_Resume.docx)
+- 📄 Resume: [PDF](assets/docs/Ahmed_Radi_Resume.pdf) · [DOCX](assets/docs/Ahmed_Radi_Resume.docx)
 
 ---
 
